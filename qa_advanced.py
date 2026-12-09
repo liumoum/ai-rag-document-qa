@@ -30,8 +30,7 @@ load_dotenv()
 llm = ChatOpenAI(
     model="deepseek-chat",
     temperature=0.1,
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_API_BASE")
+    base_url="https://api.deepseek.com/v1"
 )
 
 

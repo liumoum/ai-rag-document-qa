@@ -21,11 +21,11 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
-os.environ["OPENAI_API_KEY"] = "OPENAI_API_KEY"
-os.environ["OPENAI_API_BASE"] = "OPENAI_API_BASE"
-
 # 2. 初始化模型
-llm = ChatOpenAI(model="deepseek-chat", temperature=0.1)
+llm = ChatOpenAI(
+    model="deepseek-chat",
+    temperature=0.1,
+    base_url="https://api.deepseek.com/v1")
 
 # 3. 加载之前建好的向量库
 embeddings = HuggingFaceEmbeddings(model_name="BAAI/bge-small-zh-v1.5")

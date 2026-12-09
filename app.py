@@ -34,13 +34,11 @@ st.set_page_config(page_title="智能文档问答助手", page_icon="🤖")
 st.title("🤖 企业级智能文档问答助手")
 st.caption("基于 DeepSeek + 混合检索 + Rerank 精排")
 
-# ==========================================
-# 2. 配置 Key
-# ==========================================
-os.environ["OPENAI_API_KEY"] = "OPENAI_API_KEY"
-os.environ["OPENAI_API_BASE"] = "OPENAI_API_BASE"
+llm = ChatOpenAI(
+    model="deepseek-chat",
+    temperature=0.1,
 
-llm = ChatOpenAI(model="deepseek-chat", temperature=0.1)
+)
 
 
 # ==========================================
