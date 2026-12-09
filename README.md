@@ -22,3 +22,13 @@ LLM: DeepSeek API
    OPENAI_API_BASE=https://api.deepseek.com/v1
 3. 运行终端程序：`python qa_advanced.py`
 4. 运行 Web 版：`streamlit run app.py`
+
+项目结构
+
+```text
+├── app.py                 # Web 交互界面 (Streamlit)
+├── qa.py                  # 基础 RAG 实现
+├── qa_advanced.py         # 进阶版：BM25 混合检索 + Rerank 重排
+├── requirements.txt       # 项目依赖清单
+├── .gitignore             # Git 忽略配置
+└── README.md              # 项目说明
