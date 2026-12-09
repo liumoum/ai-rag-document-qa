@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+temp_chroma_db/
+*.sqlite3
+.env
+.idea/
