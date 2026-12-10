@@ -1,18 +1,9 @@
 import os
-from dotenv import load_dotenv
 
-# 自动寻找当前目录下的 .env 文件，并把它里面的内容加载到系统环境变量中
-load_dotenv()
-
-# 用 os.getenv() 读取
-api_key = os.getenv("OPENAI_API_KEY")
-api_base = os.getenv("OPENAI_API_BASE")
-
-print(f"API Key 读取成功，前几位是: {api_key[:5]}...") # 这行只是测试
-import streamlit as st
-
-# 开启国内镜像，防止下载模型卡死
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+
+import streamlit as st
+import jieba
 
 from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import HuggingFaceEmbeddings
@@ -25,7 +16,7 @@ from langchain_classic.retrievers import EnsembleRetriever
 from FlagEmbedding import FlagReranker
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-import jieba
+
 
 # ==========================================
 # 1. 页面设置
@@ -34,9 +25,32 @@ st.set_page_config(page_title="智能文档问答助手", page_icon="🤖")
 st.title("🤖 企业级智能文档问答助手")
 st.caption("基于 DeepSeek + 混合检索 + Rerank 精排")
 
+from dotenv import load_dotenv
+
+# 自动寻找当前目录下的 .env 文件，并把它里面的内容加载到系统环境变量中
+load_dotenv()
+
+os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+
+# 用 os.getenv() 读取
+api_key = os.getenv("OPENAI_API_KEY")
+if not api_key:
+    api_key = st.secrets["OPENAI_API_KEY"]
+
+api_base = os.getenv("OPENAI_API_BASE")
+
+if not api_base:
+    api_base = st.secrets.get("OPENAI_API_BASE", "http://api.deepseek.com/v1")
+
+print(f"API Key 读取成功，前几位是: {api_key[:5]}...")  # 这行只是测试
+
+
+
 llm = ChatOpenAI(
     model="deepseek-chat",
     temperature=0.1,
+    api_key=api_key,
+    base_url="https://api.deepseek.com/v1",
 
 )
 
